@@ -1,0 +1,10 @@
+# Test-runner environment only — switchyard itself ships as a single Go binary, not a
+# container image. golang:1.22-bookworm already bundles gcc/libc6-dev, which cgo (and
+# therefore `go test -race`) requires; the Debian release is pinned to avoid Go-patch
+# drift between local and CI runs (research.md).
+FROM golang:1.22-bookworm
+
+# The repository is bind-mounted here at `docker run` time, not COPYed in, so this image
+# stays stable (and cacheable) across source edits — only Dockerfile/toolchain changes
+# require a rebuild.
+WORKDIR /workspace

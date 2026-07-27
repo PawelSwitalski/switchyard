@@ -1,0 +1,33 @@
+name: CI
+
+# Push (any branch) catches regressions before a PR even exists; pull_request gives the
+# same result as a status check on the PR itself (FR-004).
+on:
+  push:
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    # A hung test must not run forever (FR-008); ubuntu-latest has Docker Engine
+    # preinstalled, so no Docker-in-Docker action is needed.
+    timeout-minutes: 10
+    steps:
+      # Only actions/checkout (official) or plain shell steps are used anywhere in this
+      # workflow — no third-party marketplace actions (FR-010).
+      - uses: actions/checkout@v4
+
+      - name: Build Docker test image
+        run: docker build -f Dockerfile.test -t switchyard-test .
+
+      # Same image, same three commands as scripts/docker-test.ps1 (SC-004), run as
+      # separate steps so a failure is attributed to build vs. vet vs. test (FR-006).
+      - name: go build
+        run: docker run --rm -v "${{ github.workspace }}:/workspace" switchyard-test go build ./...
+
+      - name: go vet
+        run: docker run --rm -v "${{ github.workspace }}:/workspace" switchyard-test go vet ./...
+
+      - name: go test -race
+        run: docker run --rm -v "${{ github.workspace }}:/workspace" switchyard-test go test -race ./...
