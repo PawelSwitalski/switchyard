@@ -8,3 +8,10 @@ FROM golang:1.22-bookworm
 # stays stable (and cacheable) across source edits — only Dockerfile/toolchain changes
 # require a rebuild.
 WORKDIR /workspace
+
+# On GitHub's Linux runners this container runs as root while the bind-mounted checkout
+# is owned by the runner's host user; Git's ownership-mismatch protection (CVE-2022-24765)
+# then refuses to read repo state, which `go build`'s automatic VCS stamping needs —
+# failing with "error obtaining VCS status: exit status 128". Trusting this exact, fixed
+# mount path is safe: it is never anything but this project's own checkout.
+RUN git config --global --add safe.directory /workspace
