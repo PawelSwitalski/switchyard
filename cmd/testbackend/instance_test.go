@@ -30,7 +30,7 @@ func TestHandleEcho_IdentifiesOwnPort(t *testing.T) {
 	}
 	body := decodeEcho(t, resp)
 
-	if body.Port != 9999 {
+	if body.Port != 9001 {
 		t.Errorf("expected port 9001 in response, got %d", body.Port)
 	}
 }
