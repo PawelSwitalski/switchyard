@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     # A hung test must not run forever (FR-008); ubuntu-latest has Docker Engine
     # preinstalled, so no Docker-in-Docker action is needed.
-    timeout-minutes: 10
+    timeout-minutes: 1
     steps:
       # Only actions/checkout (official) or plain shell steps are used anywhere in this
       # workflow — no third-party marketplace actions (FR-010).
