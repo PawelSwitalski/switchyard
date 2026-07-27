@@ -112,7 +112,7 @@ with no manual trigger
       `scripts/docker-test.ps1`, using only that official action or plain shell `run:`
       steps — no other marketplace actions (FR-004, FR-005, FR-008, FR-010;
       contracts/ci-workflow.md) (depends on T002)
-- [ ] T008 [US2] Validate quickstart.md step 4: push the `002-move-test-docker` branch and
+- [X] T008 [US2] Validate quickstart.md step 4: push the `002-move-test-docker` branch and
       confirm the CI workflow starts automatically (visible under the repository's Actions
       tab) with no manual trigger, running the same steps as T003 (FR-004; SC-002)
       (depends on T007)
