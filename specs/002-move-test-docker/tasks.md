@@ -120,7 +120,7 @@ with no manual trigger
       command-for-command identical to `scripts/docker-test.ps1`'s three steps, so CI's
       per-step failure attribution (FR-006) is guaranteed by construction rather than
       requiring a separate live-failure CI run (depends on T007, T003)
-- [ ] T013 [US2] Validate FR-008 timeout enforcement: temporarily lower
+- [X] T013 [US2] Validate FR-008 timeout enforcement: temporarily lower
       `timeout-minutes` in `.github/workflows/ci.yml` to `1`, push a commit whose test
       sleeps longer than that (e.g. `time.Sleep(2 * time.Minute)` in a throwaway test),
       confirm the GitHub Actions run is terminated and marked failed at ~1 minute rather
@@ -139,11 +139,11 @@ page
 **Independent Test**: open a pull request against a branch with the CI workflow enabled
 and confirm a status check appears reflecting the latest run's pass/fail state
 
-- [ ] T010 [US3] Validate quickstart.md step 5: open a pull request from
+- [X] T010 [US3] Validate quickstart.md step 5: open a pull request from
       `002-move-test-docker` into `main` and confirm a CI status check appears directly on
       the PR, reflecting the latest commit's pass/fail result (FR-007; SC-003) (depends on
       T008)
-- [ ] T014 [US3] Validate SC-003 and User Story 2 Acceptance Scenario 2 end-to-end: on the
+- [X] T014 [US3] Validate SC-003 and User Story 2 Acceptance Scenario 2 end-to-end: on the
       pull request opened in T010, push one additional commit containing a deliberately
       failing test and confirm the PR's CI status check updates to failed within the
       normal run time; then push a fix commit and confirm the status check flips back to
@@ -157,7 +157,7 @@ and confirm a status check appears reflecting the latest run's pass/fail state
 
 **Purpose**: final parity and compliance verification across the whole feature
 
-- [ ] T011 [P] Validate quickstart.md step 6: compare the local `docker-test.ps1` result
+- [X] T011 [P] Validate quickstart.md step 6: compare the local `docker-test.ps1` result
       against the CI run for the same commit SHA and confirm they agree (SC-004) (depends
       on T004, T008)
 - [X] T012 [P] Final compliance review: confirm no `docker-compose.yml` was added anywhere
